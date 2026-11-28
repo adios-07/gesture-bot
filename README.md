@@ -20,6 +20,13 @@ while a webcam keeps an eye on your hand and turns your waving into driving.
 *Left: what the webcam sees (the pink line joins the two fingertips it's watching).
 Right: the little robot doing as it's told.*
 
+### Meet the robot
+
+![The robot in Gazebo](media/robot_sim.png)
+
+Thirty centimetres of orange, four blue wheels and absolutely no opinions of its own. It goes
+wherever your hand tells it to.
+
 ---
 
 ## How it works
