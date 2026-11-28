@@ -1,0 +1,45 @@
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: true 
+    frequency: 50.0
+    two_d_mode: false 
+    publish_tf: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # ----------------------------------------------------
+    # 1. WHEEL ODOMETRY 
+    # Action: 100% control over movement and turning speed.
+    # ----------------------------------------------------
+    odom0: /diff_drive_base_controller/odom
+    odom0_config: [false, false, false, 
+                   false, false, false, 
+                   true,  true,  true,  # x_vel (drive), y_vel/z_vel (anchors)
+                   false, false, true,  # yaw_vel (turning speed)
+                   false, false, false] 
+    
+    odom0_differential: false
+
+    # ----------------------------------------------------
+    # 2. IMU 
+    # Action: 100% control over 3D tilt. NOTHING ELSE.
+    # ----------------------------------------------------
+    imu0: /imu/data
+    imu0_config: [false, false, false, 
+                  true,  true,  true,  # CRITICAL: Orientation ONLY.
+                  false, false, false, 
+                  false, false, false, # OFF: Let the wheels handle turning speed.
+                  false, false, false] # OFF: Stops the forward/backward drifting.
+
+    imu0_relative: true
+
+    # Keep these inflated to absorb the Gazebo physics vibrations
+    imu0_pose_covariance: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                           0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                           0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                           0.0, 0.0, 0.0, 0.05, 0.0, 0.0,
+                           0.0, 0.0, 0.0, 0.0, 0.05, 0.0,
+                           0.0, 0.0, 0.0, 0.0, 0.0, 0.05]

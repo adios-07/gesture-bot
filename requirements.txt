@@ -1,0 +1,5 @@
+# Python packages the gesture node needs on top of a normal ROS 2 Jazzy install.
+# mediapipe is pinned because newer releases dropped the `mp.solutions` API this node uses.
+mediapipe==0.10.20
+opencv-python==4.8.1.78
+numpy<2
