@@ -13,8 +13,12 @@ while a webcam keeps an eye on your hand and turns your waving into driving.
 
 ## Demo
 
-<!-- Demo video goes here, e.g. ![Driving the robot by hand](media/demo.gif) -->
-> 🎥 *Demo video coming soon.*
+![Waving the robot around the world](media/demo.gif)
+
+![Pinch-steering, take two](media/demo_2.gif)
+
+*Left: what the webcam sees (the pink line joins the two fingertips it's watching).
+Right: the little robot doing as it's told.*
 
 ---
 
@@ -148,21 +152,6 @@ gesture_bot/
 
 ROS 2 Jazzy · Gazebo · `ros2_control` · `robot_localization` · MediaPipe Hands · OpenCV ·
 Python and NumPy for the gesture node.
-
----
-
-## Status
-
-**Working in simulation:** hand tracking from a webcam, three-second calibration, driving and
-turning by gesture, automatic stop when your hand leaves the frame, and joystick control as a
-fallback.
-
-**Rough edges / next up:**
-- If you hold the joystick's enable button while a hand is in view, the two will fight over the
-  robot. Proper priority between them isn't wired up yet.
-- Calibration only happens once at startup. To recalibrate, restart the node.
-- Real hardware: the code doesn't care whether the robot is simulated, but it hasn't been tried on
-  a physical base yet.
 
 ---
 
